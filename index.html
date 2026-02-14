@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Valentine's Love Oracle - Discover Your Heart's Truth</title>
+    <meta name="description" content="A magical Valentine's experience that reveals your romantic destiny through enchanted questions">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:wght@200;300;400;600&family=Great+Vibes&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- React and ReactDOM from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.5));
+            }
+            50% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 40px rgba(255, 23, 68, 0.8));
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-60px) rotate(-2deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 23, 68, 0.5),
+                             0 0 20px rgba(255, 23, 68, 0.3),
+                             0 0 30px rgba(255, 23, 68, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 23, 68, 0.8),
+                             0 0 40px rgba(255, 23, 68, 0.5),
+                             0 0 60px rgba(255, 23, 68, 0.3);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        @keyframes rotate3d {
+            0% {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+            100% {
+                transform: perspective(1000px) rotateY(360deg);
+            }
+        }
+        
+        @keyframes float-vertical {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .question-option {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.7s;
+        }
+        
+        .question-option::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .question-option:hover::before {
+            left: 150%;
+        }
+        
+        .question-option:hover::after {
+            opacity: 1;
+        }
+        
+        .question-option:hover {
+            transform: translateX(20px) scale(1.03) perspective(1000px) rotateY(-2deg);
+            box-shadow: 0 20px 60px rgba(216, 27, 96, 0.4), 
+                        0 0 40px rgba(255, 215, 0, 0.2) !important;
+            border-color: rgba(255, 215, 0, 0.5) !important;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ff1744 0%, #ffd700 20%, #ff1744 40%, #f50057 60%, #ffd700 80%, #ff1744 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 4s ease infinite, glow 3s ease-in-out infinite;
+            position: relative;
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 245, 0.9) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 35px;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, rgba(255, 215, 0, 0.5), rgba(255, 105, 180, 0.5), rgba(255, 215, 0, 0.5)) 1;
+            box-shadow: 0 40px 100px rgba(216, 27, 96, 0.3), 
+                        0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+                        0 0 80px rgba(255, 215, 0, 0.15);
+            position: relative;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, #ffd700, #ff1744, #f50057, #ffd700);
+            background-size: 300% 300%;
+            border-radius: 35px;
+            z-index: -1;
+            animation: gradient 4s ease infinite;
+            opacity: 0.6;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, #ffd700, #fff);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 3s infinite, twinkle 2s infinite;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ffd700 !important;
+            box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.2),
+                        0 0 30px rgba(255, 215, 0, 0.3) !important;
+        }
+        
+        button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.8s, height 0.8s;
+        }
+        
+        button:active::after {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .premium-button {
+            background: linear-gradient(135deg, #ff1744 0%, #ffd700 50%, #ff1744 100%);
+            background-size: 300% 300%;
+            animation: gradient 3s ease infinite;
+            box-shadow: 0 15px 50px rgba(255, 23, 68, 0.5),
+                        0 0 40px rgba(255, 215, 0, 0.3),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            background-size: 200% 200%;
+            border-radius: inherit;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            animation: float 25s linear infinite;
+            font-size: 30px;
+            filter: drop-shadow(0 0 15px rgba(255, 64, 129, 0.6));
+        }
+        
+        .gold-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s linear infinite, twinkle 3s infinite;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #ff1744 0%, #f50057 100%);
+            border-radius: 50% 0 50% 0;
+            opacity: 0.5;
+            animation: float 30s linear infinite, rotate3d 10s linear infinite;
+            box-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Premium SVG Icons
+        const Heart = ({ size = 24, ...props }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        );
+
+        const ArrowRight = ({ size = 24, ...props }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        );
+
+        const RefreshCw = ({ size = 24, style = {}, ...props }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={style} {...props}>
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+        );
+
+        const Sparkles = ({ size = 24, ...props }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+            </svg>
+        );
+
+        const Crown = ({ size = 24, ...props }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
+                <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm0 16h20"></path>
+            </svg>
+        );
+
+        function RelationshipDetector() {
+            const [stage, setStage] = useState('intro');
+            const [name, setName] = useState('');
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [questions, setQuestions] = useState([]);
+            const [answers, setAnswers] = useState([]);
+            const [currentAnswer, setCurrentAnswer] = useState('');
+            const [loading, setLoading] = useState(false);
+            const [result, setResult] = useState(null);
+            const [fadeIn, setFadeIn] = useState(true);
+
+            const generateQuestions = async (userName) => {
+                setLoading(true);
+                await new Promise(resolve => setTimeout(resolve, 1800));
+
+                const oracleQuestions = [
+                    {
+                        question: `${userName}, if your heart was a house, who holds the spare key?`,
+                        type: 'multiple_choice',
+                        options: [
+                            '🔑 I keep the only key',
+                            '🗝️ Someone specific holds it tight',
+                            '🚪 The door is wide open',
+                            '🏰 It is a fortress, guarded well'
+                        ],
+                        weights: [2, 0, 1, 1]
+                    },
+                    {
+                        question: 'Which scent whispers to you of your romantic reality?',
+                        type: 'multiple_choice',
+                        options: [
+                            '🌹 Fresh red roses (Passion)',
+                            '☕ Coffee for one (Independence)',
+                            '🌩️ A gathering storm (Complicated)',
+                            '📖 Old dusty books (Nostalgia)'
+                        ],
+                        weights: [0, 2, 1, 1]
+                    },
+                    {
+                        question: 'What whispers to your soul when you witness true romance?',
+                        type: 'open'
+                    },
+                    {
+                        question: 'The stars align tonight. What does your heart truly crave?',
+                        type: 'multiple_choice',
+                        options: [
+                            '💘 A specific person\'s touch',
+                            '🕊️ Peaceful freedom',
+                            '🌌 Deep connection (someday)',
+                            '✨ A surprise from the universe'
+                        ],
+                        weights: [0, 2, 1, 1]
+                    },
+                    {
+                        question: `Complete this Valentine's verse: "My heart dances to the rhythm of..."`,
+                        type: 'open'
+                    }
+                ];
+
+                setQuestions(oracleQuestions);
+                setStage('questions');
+                setLoading(false);
+            };
+
+            const analyzeAnswers = async () => {
+                setLoading(true);
+                setStage('analyzing');
+                await new Promise(resolve => setTimeout(resolve, 2200));
+
+                let singleScore = 0;
+                let relationshipScore = 0;
+                let complicatedScore = 0;
+
+                answers.forEach((answer, idx) => {
+                    if (questions[idx].type === 'multiple_choice') {
+                        const optionIndex = questions[idx].options.indexOf(answer);
+                        const weight = questions[idx].weights[optionIndex];
+                        if (weight === 2) singleScore += 2;
+                        else if (weight === 0) relationshipScore += 2;
+                        else if (weight === 1) complicatedScore += 1;
+                    }
+                });
+
+                const openAnswers = answers.filter((_, idx) => questions[idx].type === 'open').join(' ').toLowerCase();
+                
+                if (openAnswers.includes('alone') || openAnswers.includes('myself') || 
+                    openAnswers.includes('independent') || openAnswers.includes('solo') ||
+                    openAnswers.includes('single') || openAnswers.includes('free')) {
+                    singleScore += 2;
+                }
+                
+                if (openAnswers.includes('partner') || openAnswers.includes('boyfriend') || 
+                    openAnswers.includes('girlfriend') || openAnswers.includes('together') ||
+                    openAnswers.includes('us') || openAnswers.includes('we') ||
+                    openAnswers.includes('bae') || openAnswers.includes('love of')) {
+                    relationshipScore += 3;
+                }
+                
+                if (openAnswers.includes('complicated') || openAnswers.includes('confused') ||
+                    openAnswers.includes('maybe') || openAnswers.includes('not sure') ||
+                    openAnswers.includes('situationship')) {
+                    complicatedScore += 2;
+                }
+
+                let status = 'single';
+                if (relationshipScore > singleScore && relationshipScore > complicatedScore) {
+                    status = 'in_relationship';
+                } else if (complicatedScore > singleScore && complicatedScore >= relationshipScore) {
+                    status = 'complicated';
+                }
+
+                const random = Math.random();
+                if (random > 0.85 && status === 'single') {
+                    status = 'complicated';
+                }
+
+                const outcomes = {
+                    single: [
+                        {
+                            vibe: 'Radiant Sovereignty',
+                            message: `The cards reveal a powerful independence in you, ${name}. You are a complete galaxy all on your own, waiting for a star bright enough to match your shine.`,
+                            evidence: [
+                                "Your energy feels uncontained and free",
+                                "A heart beating proudly for its own dreams",
+                                "Freedom looks exquisite on you"
+                            ]
+                        },
+                        {
+                            vibe: 'Luminous Solitude',
+                            message: `${name}, your spirit radiates self-sufficiency. Like a rare diamond, you shine brightest when standing alone, complete within yourself.`,
+                            evidence: [
+                                "Independence flows through your answers",
+                                "A soul comfortable in its own company",
+                                "You've mastered the art of self-love"
+                            ]
+                        }
+                    ],
+                    in_relationship: [
+                        {
+                            vibe: 'Twin Flame Energy',
+                            message: `There is a golden thread tying your heart to another, ${name}. Your answers echo with the melody of a shared soul.`,
+                            evidence: [
+                                "A protective warmth emanates from your words",
+                                "Two shadows merging into one",
+                                "Love has already claimed your heart"
+                            ]
+                        },
+                        {
+                            vibe: 'Bound by Stardust',
+                            message: `${name}, the universe has woven your fate with another's. Your heart speaks in the language of 'we' and 'us', a beautiful symphony of two.`,
+                            evidence: [
+                                "Your answers breathe of partnership",
+                                "A heart that has found its home",
+                                "The warmth of shared love radiates through"
+                            ]
+                        }
+                    ],
+                    complicated: [
+                        {
+                            vibe: 'Beautiful Mystery',
+                            message: `Your heart speaks in beautiful contradictions, ${name}. Like a rose blooming in winter, your story is complex and uniquely yours.`,
+                            evidence: [
+                                "Hidden depths swirl in your silence",
+                                "A longing mixed with sacred caution",
+                                "The mist of uncertainty has not yet cleared"
+                            ]
+                        },
+                        {
+                            vibe: 'Enchanting Liminal',
+                            message: `${name}, you exist in the magical space between chapters. Your heart knows something is shifting, but the final page remains unwritten.`,
+                            evidence: [
+                                "You dance between worlds of possibility",
+                                "A heart in beautiful transition",
+                                "The oracle sees you standing at a crossroads"
+                            ]
+                        }
+                    ]
+                };
+
+                const variantIndex = Math.floor(Math.random() * 2);
+                const selectedOutcome = outcomes[status][variantIndex];
+                const totalScore = singleScore + relationshipScore + complicatedScore;
+                const maxScore = Math.max(singleScore, relationshipScore, complicatedScore);
+                const confidence = Math.min(99, Math.floor(70 + (maxScore / totalScore) * 25));
+
+                const finalResult = {
+                    status: status,
+                    confidence: confidence,
+                    message: selectedOutcome.message,
+                    evidence: selectedOutcome.evidence,
+                    vibe: selectedOutcome.vibe
+                };
+
+                setResult(finalResult);
+                setStage('result');
+                setLoading(false);
+            };
+
+            const handleStart = () => {
+                if (name.trim()) {
+                    generateQuestions(name);
+                }
+            };
+
+            const handleAnswer = () => {
+                if (currentAnswer.trim()) {
+                    setAnswers([...answers, currentAnswer]);
+                    setCurrentAnswer('');
+                    
+                    if (currentQuestion < questions.length - 1) {
+                        setFadeIn(false);
+                        setTimeout(() => {
+                            setCurrentQuestion(currentQuestion + 1);
+                            setFadeIn(true);
+                        }, 400);
+                    } else {
+                        analyzeAnswers();
+                    }
+                }
+            };
+
+            const reset = () => {
+                setStage('intro');
+                setName('');
+                setCurrentQuestion(0);
+                setQuestions([]);
+                setAnswers([]);
+                setCurrentAnswer('');
+                setResult(null);
+                setFadeIn(true);
+            };
+
+            const shareToWhatsApp = () => {
+                const statusText = result.status === 'single' ? 'Flying Solo 🦅' : 
+                                 result.status === 'in_relationship' ? 'Hearts Entwined 💑' : 
+                                 'Beautifully Complex ✨';
+                
+                const text = `🔮 *The Valentine's Oracle* has spoken!\n\n✨ ${name}\n💫 Vibe: ${result.vibe}\n💘 Status: ${statusText}\n🎯 Confidence: ${result.confidence}%\n\nDiscover your romantic truth here: ${window.location.href}`;
+                
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            };
+
+            const StatusIcon = () => {
+                if (result?.status === 'single') return '💘';
+                if (result?.status === 'in_relationship') return '💑';
+                return '✨';
+            };
+
+            const StatusTitle = () => {
+                if (result?.status === 'single') return 'Flying Solo';
+                if (result?.status === 'in_relationship') return 'Hearts Entwined';
+                return 'Beautifully Complex';
+            };
+
+            return (
+                <div style={{
+                    minHeight: '100vh',
+                    background: 'radial-gradient(ellipse at top, #1a0510 0%, #2d0a1a 30%, #1a0510 100%)',
+                    position: 'relative',
+                    overflow: 'hidden'
+                }}>
+                    {/* Luxury gradient overlay */}
+                    <div style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(135deg, rgba(255, 23, 68, 0.15) 0%, rgba(255, 215, 0, 0.1) 25%, rgba(255, 105, 180, 0.15) 50%, rgba(255, 215, 0, 0.1) 75%, rgba(255, 23, 68, 0.15) 100%)',
+                        backgroundSize: '400% 400%',
+                        animation: 'gradient 20s ease infinite',
+                        opacity: 0.8
+                    }} />
+
+                    {/* Premium particle system */}
+                    <div style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        pointerEvents: 'none',
+                        overflow: 'hidden'
+                    }}>
+                        {/* Floating hearts */}
+                        {[...Array(25)].map((_, i) => (
+                            <div
+                                key={`heart-${i}`}
+                                className="heart-particle"
+                                style={{
+                                    fontSize: `${Math.random() * 50 + 25}px`,
+                                    color: i % 4 === 0 ? '#ffd700' : i % 4 === 1 ? '#ff1744' : i % 4 === 2 ? '#f50057' : '#ff69b4',
+                                    left: `${Math.random() * 100}%`,
+                                    animationDuration: `${Math.random() * 10 + 20}s`,
+                                    animationDelay: `${Math.random() * 15}s`,
+                                    bottom: '-100px'
+                                }}
+                            >
+                                {i % 5 === 0 ? '♥' : i % 5 === 1 ? '💖' : i % 5 === 2 ? '💕' : i % 5 === 3 ? '💝' : '💗'}
+                            </div>
+                        ))}
+                        
+                        {/* Gold sparkles */}
+                        {[...Array(50)].map((_, i) => (
+                            <div
+                                key={`sparkle-${i}`}
+                                className="sparkle"
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    top: `${Math.random() * 100}%`,
+                                    animationDelay: `${Math.random() * 3}s`,
+                                    animationDuration: `${Math.random() * 2 + 2}s`
+                                }}
+                            />
+                        ))}
+
+                        {/* Gold particles */}
+                        {[...Array(40)].map((_, i) => (
+                            <div
+                                key={`gold-${i}`}
+                                className="gold-particle"
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    animationDuration: `${Math.random() * 10 + 15}s`,
+                                    animationDelay: `${Math.random() * 10}s`,
+                                    bottom: '-20px'
+                                }}
+                            />
+                        ))}
+
+                        {/* Rose petals */}
+                        {[...Array(15)].map((_, i) => (
+                            <div
+                                key={`petal-${i}`}
+                                className="rose-petal"
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    animationDuration: `${Math.random() * 15 + 25}s`,
+                                    animationDelay: `${Math.random() * 10}s`,
+                                    bottom: '-50px'
+                                }}
+                            />
+                        ))}
+
+                        {/* Luxury orbs with 3D effect */}
+                        <div style={{
+                            position: 'absolute',
+                            width: '700px',
+                            height: '700px',
+                            background: 'radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%)',
+                            borderRadius: '50%',
+                            top: '5%',
+                            right: '5%',
+                            filter: 'blur(80px)',
+                            animation: 'pulse 10s ease-in-out infinite, float-vertical 8s ease-in-out infinite'
+                        }} />
+                        <div style={{
+                            position: 'absolute',
+                            width: '600px',
+                            height: '600px',
+                            background: 'radial-gradient(circle, rgba(255, 23, 68, 0.3) 0%, transparent 70%)',
+                            borderRadius: '50%',
+                            bottom: '10%',
+                            left: '5%',
+                            filter: 'blur(80px)',
+                            animation: 'pulse 12s ease-in-out infinite',
+                            animationDelay: '3s'
+                        }} />
+                        <div style={{
+                            position: 'absolute',
+                            width: '500px',
+                            height: '500px',
+                            background: 'radial-gradient(circle, rgba(255, 105, 180, 0.25) 0%, transparent 70%)',
+                            borderRadius: '50%',
+                            top: '40%',
+                            left: '40%',
+                            filter: 'blur(70px)',
+                            animation: 'pulse 9s ease-in-out infinite, float-vertical 10s ease-in-out infinite',
+                            animationDelay: '5s'
+                        }} />
+                    </div>
+
+                    <div style={{
+                        position: 'relative',
+                        maxWidth: '720px',
+                        margin: '0 auto',
+                        padding: '80px 25px',
+                        minHeight: '100vh',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center'
+                    }}>
+                        
+                        {/* INTRO STAGE */}
+                        {stage === 'intro' && (
+                            <div className="fade-in" style={{ textAlign: 'center' }}>
+                                <div style={{
+                                    marginBottom: '20px'
+                                }}>
+                                    <Crown size={50} style={{ 
+                                        color: '#ffd700',
+                                        filter: 'drop-shadow(0 0 20px rgba(255, 215, 0, 0.8))',
+                                        animation: 'float-vertical 3s ease-in-out infinite'
+                                    }} />
+                                </div>
+                                
+                                <div style={{
+                                    fontSize: '120px',
+                                    marginBottom: '35px',
+                                    animation: 'pulse 4s ease-in-out infinite'
+                                }}>
+                                    💝
+                                </div>
+                                
+                                <h1 style={{
+                                    fontSize: '72px',
+                                    marginBottom: '20px',
+                                    fontWeight: '900',
+                                    fontFamily: "'Cinzel', serif",
+                                    letterSpacing: '4px',
+                                    textTransform: 'uppercase'
+                                }} className="gradient-text">
+                                    Love Oracle
+                                </h1>
+                                
+                                <div style={{
+                                    fontSize: '38px',
+                                    fontFamily: "'Great Vibes', cursive",
+                                    background: 'linear-gradient(135deg, #ffd700, #ff69b4)',
+                                    WebkitBackgroundClip: 'text',
+                                    WebkitTextFillColor: 'transparent',
+                                    marginBottom: '50px',
+                                    filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.5))'
+                                }}>
+                                    A Divine Valentine's Revelation
+                                </div>
+                                
+                                <p style={{
+                                    fontSize: '22px',
+                                    color: '#ffc0cb',
+                                    marginBottom: '60px',
+                                    fontFamily: "'Crimson Pro', serif",
+                                    lineHeight: '2',
+                                    maxWidth: '550px',
+                                    margin: '0 auto 60px',
+                                    fontWeight: '300',
+                                    textShadow: '0 0 20px rgba(255, 192, 203, 0.3)'
+                                }}>
+                                    Unveil the sacred mysteries inscribed upon your heart through celestial questions ordained to reveal your destined romantic truth this Valentine's season
+                                </p>
+                                
+                                <div className="glass-card" style={{
+                                    padding: '60px 50px',
+                                }}>
+                                    <div style={{ marginBottom: '30px' }}>
+                                        <Sparkles size={40} style={{ 
+                                            color: '#ffd700',
+                                            marginBottom: '20px',
+                                            filter: 'drop-shadow(0 0 20px rgba(255, 215, 0, 0.8))',
+                                            animation: 'pulse 3s ease-in-out infinite'
+                                        }} />
+                                    </div>
+                                    
+                                    <label style={{
+                                        display: 'block',
+                                        fontSize: '26px',
+                                        background: 'linear-gradient(135deg, #ff1744, #ffd700)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        marginBottom: '25px',
+                                        fontWeight: '700',
+                                        fontFamily: "'Playfair Display', serif"
+                                    }}>
+                                        Whisper Your Sacred Name
+                                    </label>
+                                    
+                                    <input
+                                        type="text"
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        onKeyPress={(e) => e.key === 'Enter' && handleStart()}
+                                        placeholder="Your name..."
+                                        style={{
+                                            width: '100%',
+                                            padding: '24px 28px',
+                                            fontSize: '22px',
+                                            border: '3px solid rgba(255, 215, 0, 0.4)',
+                                            borderRadius: '20px',
+                                            marginBottom: '35px',
+                                            fontFamily: "'Crimson Pro', serif",
+                                            background: 'rgba(255, 255, 255, 0.9)',
+                                            transition: 'all 0.3s ease',
+                                            textAlign: 'center',
+                                            boxShadow: '0 5px 20px rgba(255, 215, 0, 0.2)'
+                                        }}
+                                    />
+                                    
+                                    <button
+                                        onClick={handleStart}
+                                        disabled={!name.trim() || loading}
+                                        className={name.trim() ? "premium-button" : ""}
+                                        style={{
+                                            width: '100%',
+                                            padding: '26px',
+                                            fontSize: '24px',
+                                            background: name.trim() ? undefined : 'rgba(100, 100, 100, 0.3)',
+                                            color: 'white',
+                                            border: 'none',
+                                            borderRadius: '20px',
+                                            cursor: name.trim() ? 'pointer' : 'not-allowed',
+                                            fontWeight: '700',
+                                            fontFamily: "'Cinzel', serif",
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '15px',
+                                            transition: 'all 0.4s ease',
+                                            letterSpacing: '2px',
+                                            textTransform: 'uppercase'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            if (name.trim()) {
+                                                e.target.style.transform = 'translateY(-5px) scale(1.03)';
+                                            }
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.target.style.transform = 'translateY(0) scale(1)';
+                                        }}
+                                    >
+                                        {loading ? (
+                                            <>
+                                                <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite' }} />
+                                                Conjuring Magic...
+                                            </>
+                                        ) : (
+                                            <>
+                                                Begin Destiny
+                                                <ArrowRight size={24} />
+                                            </>
+                                        )}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* QUESTIONS STAGE */}
+                        {stage === 'questions' && questions.length > 0 && (
+                            <div className={fadeIn ? 'fade-in' : ''} style={{ opacity: fadeIn ? 1 : 0, transition: 'opacity 0.4s' }}>
+                                <div style={{
+                                    textAlign: 'center',
+                                    marginBottom: '50px'
+                                }}>
+                                    <div style={{
+                                        fontSize: '70px',
+                                        marginBottom: '25px',
+                                        animation: 'pulse 3s ease-in-out infinite'
+                                    }}>
+                                        💌
+                                    </div>
+                                    <p style={{
+                                        fontSize: '20px',
+                                        color: '#ffd700',
+                                        fontFamily: "'Crimson Pro', serif",
+                                        fontWeight: '400',
+                                        letterSpacing: '2px',
+                                        textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
+                                    }}>
+                                        Sacred Question {currentQuestion + 1} of {questions.length}
+                                    </p>
+                                </div>
+
+                                <div className="glass-card" style={{
+                                    padding: '60px 50px'
+                                }}>
+                                    <h2 style={{
+                                        fontSize: '32px',
+                                        background: 'linear-gradient(135deg, #ff1744, #ffd700, #ff1744)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        backgroundSize: '200% 200%',
+                                        animation: 'gradient 3s ease infinite',
+                                        marginBottom: '45px',
+                                        lineHeight: '1.6',
+                                        fontWeight: '600',
+                                        fontFamily: "'Playfair Display', serif",
+                                        textAlign: 'center'
+                                    }}>
+                                        {questions[currentQuestion].question}
+                                    </h2>
+
+                                    {questions[currentQuestion].type === 'multiple_choice' ? (
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                                            {questions[currentQuestion].options.map((option, idx) => (
+                                                <button
+                                                    key={idx}
+                                                    onClick={() => {
+                                                        setCurrentAnswer(option);
+                                                        setTimeout(() => handleAnswer(), 400);
+                                                    }}
+                                                    className="question-option"
+                                                    style={{
+                                                        padding: '24px 32px',
+                                                        fontSize: '20px',
+                                                        background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 182, 193, 0.15) 100%)',
+                                                        border: '3px solid rgba(255, 215, 0, 0.4)',
+                                                        borderRadius: '18px',
+                                                        cursor: 'pointer',
+                                                        textAlign: 'left',
+                                                        fontFamily: "'Crimson Pro', serif",
+                                                        color: '#ffc0cb',
+                                                        fontWeight: '500',
+                                                        boxShadow: '0 8px 25px rgba(255, 215, 0, 0.15)',
+                                                        backdropFilter: 'blur(10px)'
+                                                    }}
+                                                >
+                                                    {option}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div>
+                                            <textarea
+                                                value={currentAnswer}
+                                                onChange={(e) => setCurrentAnswer(e.target.value)}
+                                                placeholder="Share your heart's sacred truth..."
+                                                style={{
+                                                    width: '100%',
+                                                    minHeight: '160px',
+                                                    padding: '24px',
+                                                    fontSize: '20px',
+                                                    border: '3px solid rgba(255, 215, 0, 0.4)',
+                                                    borderRadius: '18px',
+                                                    marginBottom: '30px',
+                                                    fontFamily: "'Crimson Pro', serif",
+                                                    resize: 'vertical',
+                                                    background: 'rgba(255, 255, 255, 0.85)',
+                                                    lineHeight: '1.8',
+                                                    color: '#4a0e2e',
+                                                    boxShadow: '0 5px 20px rgba(255, 215, 0, 0.15)'
+                                                }}
+                                            />
+                                            <button
+                                                onClick={handleAnswer}
+                                                disabled={!currentAnswer.trim()}
+                                                className={currentAnswer.trim() ? "premium-button" : ""}
+                                                style={{
+                                                    width: '100%',
+                                                    padding: '24px',
+                                                    fontSize: '22px',
+                                                    background: currentAnswer.trim() ? undefined : 'rgba(100, 100, 100, 0.3)',
+                                                    color: 'white',
+                                                    border: 'none',
+                                                    borderRadius: '18px',
+                                                    cursor: currentAnswer.trim() ? 'pointer' : 'not-allowed',
+                                                    fontWeight: '700',
+                                                    fontFamily: "'Cinzel', serif",
+                                                    transition: 'all 0.4s ease',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    gap: '12px',
+                                                    letterSpacing: '2px',
+                                                    textTransform: 'uppercase'
+                                                }}
+                                            >
+                                                Continue
+                                                <ArrowRight size={22} />
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div style={{
+                                    display: 'flex',
+                                    gap: '12px',
+                                    justifyContent: 'center',
+                                    marginTop: '40px',
+                                    alignItems: 'center'
+                                }}>
+                                    {questions.map((_, idx) => (
+                                        <div
+                                            key={idx}
+                                            style={{
+                                                width: idx === currentQuestion ? '60px' : idx < currentQuestion ? '40px' : '16px',
+                                                height: '16px',
+                                                borderRadius: '8px',
+                                                background: idx <= currentQuestion ? 
+                                                    'linear-gradient(135deg, #ffd700 0%, #ff1744 100%)' : 
+                                                    'rgba(255, 215, 0, 0.2)',
+                                                transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+                                                boxShadow: idx <= currentQuestion ? '0 4px 15px rgba(255, 215, 0, 0.5)' : 'none'
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* ANALYZING STAGE */}
+                        {stage === 'analyzing' && (
+                            <div className="fade-in" style={{ textAlign: 'center' }}>
+                                <div style={{
+                                    fontSize: '100px',
+                                    marginBottom: '40px',
+                                    animation: 'pulse 2.5s ease-in-out infinite'
+                                }}>
+                                    🔮
+                                </div>
+                                <h2 style={{
+                                    fontSize: '52px',
+                                    marginBottom: '30px',
+                                    fontWeight: '900',
+                                    fontFamily: "'Cinzel', serif",
+                                    letterSpacing: '3px',
+                                    textTransform: 'uppercase'
+                                }} className="gradient-text">
+                                    Divining Destiny
+                                </h2>
+                                <p style={{
+                                    fontSize: '24px',
+                                    color: '#ffd700',
+                                    fontFamily: "'Crimson Pro', serif",
+                                    fontWeight: '300',
+                                    lineHeight: '2',
+                                    textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
+                                }}>
+                                    The celestial oracle deciphers<br />the ancient truths of your soul...
+                                </p>
+                            </div>
+                        )}
+
+                        {/* RESULT STAGE */}
+                        {stage === 'result' && result && (
+                            <div className="fade-in">
+                                <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+                                    <div style={{
+                                        fontSize: '130px',
+                                        marginBottom: '25px',
+                                        animation: 'pulse 4s ease-in-out infinite'
+                                    }}>
+                                        <StatusIcon />
+                                    </div>
+                                    <h2 style={{
+                                        fontSize: '56px',
+                                        marginBottom: '20px',
+                                        fontWeight: '900',
+                                        fontFamily: "'Cinzel', serif",
+                                        letterSpacing: '3px',
+                                        textTransform: 'uppercase'
+                                    }} className="gradient-text">
+                                        {StatusTitle()}
+                                    </h2>
+                                    <p style={{
+                                        fontSize: '32px',
+                                        background: 'linear-gradient(135deg, #ffd700, #ff69b4)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        fontFamily: "'Great Vibes', cursive",
+                                        marginTop: '15px'
+                                    }}>
+                                        {result.vibe}
+                                    </p>
+                                </div>
+
+                                <div className="glass-card" style={{
+                                    padding: '60px 50px',
+                                    marginBottom: '30px'
+                                }}>
+                                    <div style={{
+                                        marginBottom: '40px',
+                                        padding: '35px',
+                                        background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 23, 68, 0.1) 100%)',
+                                        borderRadius: '25px',
+                                        borderLeft: '6px solid #ffd700',
+                                        boxShadow: '0 10px 30px rgba(255, 215, 0, 0.2)'
+                                    }}>
+                                        <p style={{
+                                            fontSize: '22px',
+                                            color: '#4a0e2e',
+                                            fontFamily: "'Crimson Pro', serif",
+                                            lineHeight: '2',
+                                            margin: 0,
+                                            fontWeight: '400'
+                                        }}>
+                                            {result.message}
+                                        </p>
+                                    </div>
+
+                                    <div style={{ marginBottom: '40px' }}>
+                                        <h3 style={{
+                                            fontSize: '28px',
+                                            background: 'linear-gradient(135deg, #ffd700, #ff1744)',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            marginBottom: '25px',
+                                            fontWeight: '700',
+                                            fontFamily: "'Playfair Display', serif",
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px'
+                                        }}>
+                                            <span style={{ fontSize: '32px' }}>✨</span>
+                                            The Oracle's Divine Signs
+                                        </h3>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                            {result.evidence.map((clue, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="slide-in"
+                                                    style={{
+                                                        padding: '22px 28px',
+                                                        background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 182, 193, 0.1) 100%)',
+                                                        borderRadius: '16px',
+                                                        fontFamily: "'Crimson Pro', serif",
+                                                        color: '#4a0e2e',
+                                                        fontSize: '19px',
+                                                        border: '2px solid rgba(255, 215, 0, 0.3)',
+                                                        animationDelay: `${idx * 0.15}s`,
+                                                        fontWeight: '400',
+                                                        lineHeight: '1.8',
+                                                        boxShadow: '0 5px 15px rgba(255, 215, 0, 0.1)'
+                                                    }}
+                                                >
+                                                    <span style={{ 
+                                                        background: 'linear-gradient(135deg, #ffd700, #ff1744)',
+                                                        WebkitBackgroundClip: 'text',
+                                                        WebkitTextFillColor: 'transparent',
+                                                        marginRight: '12px',
+                                                        fontSize: '24px',
+                                                        fontWeight: '700'
+                                                    }}>•</span>
+                                                    {clue}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div style={{
+                                        textAlign: 'center',
+                                        padding: '32px',
+                                        background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 23, 68, 0.15) 100%)',
+                                        borderRadius: '20px',
+                                        border: '3px solid rgba(255, 215, 0, 0.4)',
+                                        boxShadow: '0 10px 30px rgba(255, 215, 0, 0.2)'
+                                    }}>
+                                        <p style={{
+                                            fontSize: '22px',
+                                            fontFamily: "'Playfair Display', serif",
+                                            background: 'linear-gradient(135deg, #ffd700, #ff1744)',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            fontWeight: '700',
+                                            margin: 0,
+                                            letterSpacing: '1px'
+                                        }}>
+                                            Divine Certainty: {result.confidence}%
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* WhatsApp Share Button */}
+                                <button
+                                    onClick={shareToWhatsApp}
+                                    style={{
+                                        width: '100%',
+                                        padding: '26px',
+                                        fontSize: '24px',
+                                        background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '20px',
+                                        cursor: 'pointer',
+                                        fontWeight: '700',
+                                        fontFamily: "'Cinzel', serif",
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '15px',
+                                        transition: 'all 0.4s ease',
+                                        boxShadow: '0 15px 50px rgba(37, 211, 102, 0.5)',
+                                        letterSpacing: '2px',
+                                        marginBottom: '20px',
+                                        textTransform: 'uppercase'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.target.style.transform = 'translateY(-5px) scale(1.03)';
+                                        e.target.style.boxShadow = '0 20px 60px rgba(37, 211, 102, 0.6)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.target.style.transform = 'translateY(0) scale(1)';
+                                        e.target.style.boxShadow = '0 15px 50px rgba(37, 211, 102, 0.5)';
+                                    }}
+                                >
+                                    <span style={{ fontSize: '30px' }}>📱</span>
+                                    Share Destiny
+                                </button>
+
+                                <button
+                                    onClick={reset}
+                                    className="premium-button"
+                                    style={{
+                                        width: '100%',
+                                        padding: '26px',
+                                        fontSize: '24px',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '20px',
+                                        cursor: 'pointer',
+                                        fontWeight: '700',
+                                        fontFamily: "'Cinzel', serif",
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '15px',
+                                        transition: 'all 0.4s ease',
+                                        letterSpacing: '2px',
+                                        textTransform: 'uppercase'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.target.style.transform = 'translateY(-5px) scale(1.03)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.target.style.transform = 'translateY(0) scale(1)';
+                                    }}
+                                >
+                                    <RefreshCw size={24} />
+                                    Divine Again
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Premium Footer */}
+                        <div style={{
+                            textAlign: 'center',
+                            marginTop: '60px',
+                            paddingTop: '40px',
+                            borderTop: '2px solid rgba(255, 215, 0, 0.2)'
+                        }}>
+                            <p style={{
+                                fontSize: '18px',
+                                color: 'rgba(255, 215, 0, 0.6)',
+                                fontFamily: "'Crimson Pro', serif",
+                                fontWeight: '300',
+                                letterSpacing: '1px'
+                            }}>
+                                Crafted by <span style={{ 
+                                    fontWeight: '700', 
+                                    background: 'linear-gradient(135deg, #ffd700, #ff69b4)',
+                                    WebkitBackgroundClip: 'text',
+                                    WebkitTextFillColor: 'transparent',
+                                    fontFamily: "'Playfair Display', serif",
+                                    fontSize: '20px'
+                                }}>theamazingdivine</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<RelationshipDetector />);
+    </script>
+</body>
+</html>
